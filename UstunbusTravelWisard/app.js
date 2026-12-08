@@ -945,6 +945,14 @@ let TAKSIT_ORANLARI = [
     { taksit: 12, oran: 26.40 }
 ];
 
+const KAPLICA_VARSAYILAN_FIYATLARI = {
+    "2": 6000,
+    "3": 8200,
+    "4": 10500,
+    "5": 12700,
+    "6": 14900
+};
+
 let SEZONLUK_TUR_FIYATLARI = {
     "eskisehir": { "0": 2000 },
     "kapadokya": { "0": 1000 },
@@ -963,42 +971,83 @@ let SEZONLUK_TUR_FIYATLARI = {
     "gap": { "1": 4750 },
     "guney_ege": { "3": 14500 },
     "tunceli_kemaliye": { "1": 5000 },
-    "bursa": { "1": 5750 }
+    "bursa": { "1": 5750 },
+    "kaplica": { ...KAPLICA_VARSAYILAN_FIYATLARI }
 };
 
 let aktifTaksitModu = 'tur';
 let aktifTaksitTurTipi = 'all';
 
 function turfiyatlariniOtomatikYukle() {
-    fetch("projectlibraries/turfiyatları.json", { cache: "no-store" })
+    fetch("projectlibraries/turfiyatları.json", {
+        cache: "no-store"
+    })
         .then(res => {
-            if (!res.ok) throw new Error("projectlibraries/turfiyatları.json okunamadı");
+            if (!res.ok) {
+                throw new Error("Tur fiyatları JSON dosyası okunamadı.");
+            }
             return res.json();
         })
         .then(veri => {
             turFiyatVerisiniUygula(veri);
-            console.log("✅ projectlibraries/turfiyatları.json otomatik yüklendi");
+            console.log("✅ Tur fiyatları otomatik yüklendi.");
         })
         .catch(() => {
-            console.warn("⚠️ projectlibraries/turfiyatları.json bulunamadı, dahili liste devrede.");
+            console.warn("⚠️ Dahili tur fiyat listesi kullanılıyor.");
+
+            SEZONLUK_TUR_FIYATLARI.kaplica = {
+                ...KAPLICA_VARSAYILAN_FIYATLARI,
+                ...(SEZONLUK_TUR_FIYATLARI.kaplica || {})
+            };
+
+            taksitArayuzunuHazirla();
         });
 }
 
 function turFiyatVerisiniUygula(veri) {
-    if (veri.fiyatlar && typeof veri.fiyatlar === 'object') {
-        SEZONLUK_TUR_FIYATLARI = veri.fiyatlar;
-    } else if (typeof veri === 'object' && !veri.oranlar) {
-        SEZONLUK_TUR_FIYATLARI = veri;
+
+    if (!veri || typeof veri !== "object" || Array.isArray(veri)) {
+        return;
     }
-    
+
+    // JSON dosyasındaki tur fiyatlarını yükle.
+    if (veri.fiyatlar && typeof veri.fiyatlar === "object") {
+
+        SEZONLUK_TUR_FIYATLARI = {
+            ...veri.fiyatlar
+        };
+
+    } else if (!veri.oranlar) {
+
+        SEZONLUK_TUR_FIYATLARI = {
+            ...veri
+        };
+
+    }
+
+    // Kaplıca fiyatlarının silinmesini engelle.
+    // JSON içerisinde güncel fiyat varsa öncelik JSON'a verilir.
+    SEZONLUK_TUR_FIYATLARI.kaplica = {
+        ...KAPLICA_VARSAYILAN_FIYATLARI,
+        ...(SEZONLUK_TUR_FIYATLARI.kaplica || {})
+    };
+
+    // Mevcut taksit oranlarını yükle.
     if (veri.oranlar && Array.isArray(veri.oranlar)) {
         TAKSIT_ORANLARI = veri.oranlar;
     }
-    
+
+    // Arayüzü güncelle.
     taksitArayuzunuHazirla();
+
     if (operatorOturumuAcik) {
         taksitOranGuncellemeGridCiz();
     }
+
+    console.log(
+        "♨️ Kaplıca fiyatları:",
+        SEZONLUK_TUR_FIYATLARI.kaplica
+    );
 }
 
 function turFiyatlariniYukle(event) {
@@ -1672,7 +1721,7 @@ const BOLGE_SURE_KISITLAMALARI = {
     tunceli_kemaliye: [1],             
     bursa: [1],                        
     istanbul: [2],                     
-    kaplica: [2, 3, 4],                
+    kaplica: [2, 3, 4, 5, 6],             
     isparta: [1],                      
     tokat_amasya: [1]                  
 };
