@@ -1929,6 +1929,7 @@ let anaTurListesi = [];
 let aktifTipFiltresi = 'all';
 
 window.onload = function() {
+
     bolgeSecenekleriniDoldur();
     otelAlanlariniOlustur();
     duyuruSecimKutulariniOlustur();
@@ -2551,14 +2552,221 @@ function duyuruKopyala() {
     });
 }
 
-function duraklariGonder() {
-    const tel = document.getElementById("hmTel").value.trim();
-    if(!tel) { alert("Lütfen müşteri telefon numarasını girin!"); return; }
-    const ad = document.getElementById("hmAd").value.trim() || "Değerli Yolcumuz";
 
-    const msg = `Merhaba ${ad},\n\n${durakKonumlariMesajiOlustur()}`;
-    whatsappAc(tel, msg);
+function durakMesajiGetir(tekDurak = false) {
+    const ad = document.getElementById("hmAd").value.trim()
+        || "Değerli Yolcumuz";
+
+    if (!tekDurak) {
+        return `Merhaba ${ad},\n\n${durakKonumlariMesajiOlustur()}`;
+    }
+
+    const sehir = document.getElementById("hmDurakSehir").value;
+    const blok = SABIT_DURAKLAR.find(b => b.key === sehir);
+
+    const durak = blok?.duraklar.find(
+        d => d.isim === document.getElementById("hmTekDurak").value
+    );
+
+    if (!durak) return "";
+
+    return `Merhaba ${ad},\n\n🏙️ *${blok.sehir} Durak Noktamız ve Konumu:*\n\n📍 *${durak.isim}:*\n${durak.harita}\n\n⚠️ *Önemli Duyuru:*\n\n${ONEMLI_DURAK_DUYURUSU}`;
 }
+
+function durakSecenekleriniGuncelle() {
+    const sehir = document.getElementById("hmDurakSehir");
+    const select = document.getElementById("hmTekDurak");
+
+    if (!sehir || !select) return;
+
+    select.replaceChildren();
+
+    const blok = SABIT_DURAKLAR.find(
+        b => b.key === sehir.value
+    );
+
+    (blok?.duraklar || []).forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.isim;
+        opt.textContent = d.isim;
+        select.appendChild(opt);
+    });
+
+    durakOnizlemeGuncelle();
+}
+
+function durakOnizlemeGuncelle() {
+    const alan = document.getElementById("hmDurakOnizleme");
+
+    if (alan) {
+        alan.value = durakMesajiGetir(true);
+    }
+}
+
+
+/* ============================================================
+   HIZLI MESAJ BARI - DURAK KONUMU GONDERME
+   ============================================================ */
+
+function durakSecenekleriniGuncelle() {
+    const sehir = document.getElementById("hmDurakSehir");
+    const durak = document.getElementById("hmTekDurak");
+
+    if (!sehir || !durak) return;
+
+    durak.innerHTML = "";
+
+    const grup = SABIT_DURAKLAR.find(
+        item => item.key === sehir.value
+    );
+
+    if (!grup) return;
+
+    grup.duraklar.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.isim;
+        option.textContent = item.isim;
+        durak.appendChild(option);
+    });
+}
+
+function durakMesajiGetir(tekDurak = false) {
+    const ad = document.getElementById("hmAd")?.value.trim()
+        || "Değerli Yolcumuz";
+
+    let mesaj = `Merhaba ${ad},\n\n`;
+
+    if (tekDurak) {
+        const sehir = document.getElementById("hmDurakSehir").value;
+        const secim = document.getElementById("hmTekDurak").value;
+
+        const grup = SABIT_DURAKLAR.find(
+            item => item.key === sehir
+        );
+
+        const durak = grup?.duraklar.find(
+            item => item.isim === secim
+        );
+
+        if (!durak) {
+            alert("Lütfen bir durak seçiniz.");
+            return "";
+        }
+
+        mesaj += `📍 *${grup.sehir} Durak Noktamız ve Konumu:*\n\n`;
+        mesaj += `📌 *${durak.isim}:*\n`;
+        mesaj += `${durak.harita}\n\n`;
+
+    } else {
+
+        SABIT_DURAKLAR.forEach(grup => {
+            mesaj += `📍 *${grup.sehir} Durak Noktalarımız ve Konumları:*\n\n`;
+
+            grup.duraklar.forEach(durak => {
+                mesaj += `📌 ${durak.isim}:\n`;
+                mesaj += `${durak.harita}\n\n`;
+            });
+        });
+
+    }
+
+    mesaj += `⚠️ *Önemli Duyuru:*\n\n`;
+    mesaj += ONEMLI_DURAK_DUYURUSU;
+
+    return mesaj;
+}
+
+function duraklariGonder(tekDurak = false) {
+    let telefon = document.getElementById("hmTel")
+        .value.replace(/\D/g, "");
+
+    if (telefon.length === 11 && telefon.startsWith("0")) {
+        telefon = telefon.substring(1);
+    }
+
+    if (telefon.length === 12 && telefon.startsWith("90")) {
+        telefon = telefon.substring(2);
+    }
+
+    if (!/^5\d{9}$/.test(telefon)) {
+        alert("Lütfen geçerli bir telefon numarası giriniz.");
+        return;
+    }
+
+    const mesaj = durakMesajiGetir(tekDurak);
+
+    if (!mesaj) return;
+
+    const url = `https://wa.me/90${telefon}?text=${encodeURIComponent(mesaj)}`;
+
+    window.open(url, "_blank");
+}
+
+async function durakMesajiKopyala(tekDurak = false) {
+    const mesaj = durakMesajiGetir(tekDurak);
+
+    if (!mesaj) return;
+
+    try {
+        await navigator.clipboard.writeText(mesaj);
+
+        kopyalandiGoster(
+            tekDurak
+                ? "btnTekDurakKopyala"
+                : "btnTumDurakKopyala"
+        );
+
+    } catch (hata) {
+        alert("Mesaj kopyalanamadı.");
+        console.error(hata);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    durakSecenekleriniGuncelle();
+});
+
+
+async function durakMesajiKopyala(tekDurak = false) {
+    const msg = durakMesajiGetir(tekDurak);
+
+    if (!msg) {
+        alert("Lütfen bir durak seçin!");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(msg);
+    } catch {
+        const dummy = document.createElement("textarea");
+
+        dummy.value = msg;
+        dummy.style.position = "fixed";
+        dummy.style.opacity = "0";
+
+        document.body.appendChild(dummy);
+
+        try {
+            dummy.select();
+
+            if (!document.execCommand("copy")) {
+                throw new Error("Kopyalanamadı");
+            }
+        } catch {
+            alert("Mesaj kopyalanamadı. Lütfen tekrar deneyin.");
+            return;
+        } finally {
+            dummy.remove();
+        }
+    }
+
+    kopyalandiGoster(
+        tekDurak
+            ? "btnTekDurakKopyala"
+            : "btnTumDurakKopyala"
+    );
+}
+
 
 function formuTemizle() {
     document.getElementById("duzenlenenTurId").value = "";

@@ -445,6 +445,23 @@ button:hover {
     border: 1px solid #cbd5e1; 
 }
 
+.hizli-mesaj {
+    max-width: 1350px;
+    margin: 0 auto 20px;
+}
+
+.hizli-mesaj-kutulari {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.hizli-mesaj-kutulari > .card {
+    margin: 0;
+    min-width: 0;
+}
+
 .otel-grup { 
     background: #f7fafc; 
     padding: 10px; 
