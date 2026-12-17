@@ -18,13 +18,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.84,
                 "productCode": "A121"
-            },
-            {
-                "id": "c054dcdb-5ba0-4d89-9dd8-ac720100bf1f",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.84,
-                "productCode": "A128"
             }
         ]
     },
@@ -47,13 +40,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.87,
                 "productCode": "A121"
-            },
-            {
-                "id": "652b4138-53c2-4dd9-bcfc-ac720100bf25",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.87,
-                "productCode": "A128"
             }
         ]
     },
@@ -76,13 +62,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.86,
                 "productCode": "A121"
-            },
-            {
-                "id": "4fae3fa9-f882-470e-bd0b-ac720100bf29",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.86,
-                "productCode": "A128"
             }
         ]
     },
@@ -105,13 +84,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.85,
                 "productCode": "A121"
-            },
-            {
-                "id": "39aeee3c-5ce3-44e9-8d7f-ac720100bf40",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.85,
-                "productCode": "A128"
             }
         ]
     },
@@ -134,13 +106,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.87,
                 "productCode": "A121"
-            },
-            {
-                "id": "42d3ddeb-86c4-4026-b38e-ac720100bf48",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.87,
-                "productCode": "A128"
             }
         ]
     },
@@ -163,13 +128,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.84,
                 "productCode": "A121"
-            },
-            {
-                "id": "c77b64fa-838e-435d-9103-ac720100bf83",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.84,
-                "productCode": "A128"
             }
         ]
     },
@@ -192,13 +150,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.85,
                 "productCode": "A121"
-            },
-            {
-                "id": "01e87351-5b1c-41eb-b702-ac720100bfa5",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.85,
-                "productCode": "A128"
             }
         ]
     },
@@ -221,13 +172,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.84,
                 "productCode": "A121"
-            },
-            {
-                "id": "96646151-29f2-4782-89d2-ac720100c02b",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.84,
-                "productCode": "A128"
             }
         ]
     },
@@ -250,13 +194,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.84,
                 "productCode": "A121"
-            },
-            {
-                "id": "7a3064c6-102a-4d26-b688-ac720100c043",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.84,
-                "productCode": "A128"
             }
         ]
     },
@@ -279,13 +216,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.86,
                 "productCode": "A121"
-            },
-            {
-                "id": "e3acd6c4-296a-4329-a833-ac720100c04a",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.86,
-                "productCode": "A128"
             }
         ]
     },
@@ -308,13 +238,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.85,
                 "productCode": "A121"
-            },
-            {
-                "id": "8a4a6347-405f-4a82-bd59-ac720100c086",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.85,
-                "productCode": "A128"
             }
         ]
     },
@@ -337,13 +260,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.84,
                 "productCode": "A121"
-            },
-            {
-                "id": "54c425dc-963e-43ba-b302-ac720100c0a1",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.84,
-                "productCode": "A128"
             }
         ]
     },
@@ -366,13 +282,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.84,
                 "productCode": "A121"
-            },
-            {
-                "id": "2c5517e5-416c-44e1-8226-ac720100c0ab",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.84,
-                "productCode": "A128"
             }
         ]
     },
@@ -395,13 +304,6 @@
                 "productShortName": "MT_ULT",
                 "amount": 87.84,
                 "productCode": "A121"
-            },
-            {
-                "id": "8b1ad6b8-f540-445e-8101-ac720100c0c9",
-                "productName": "Motorin EcoForce",
-                "productShortName": "MT_ECO",
-                "amount": 87.84,
-                "productCode": "A128"
             }
         ]
     }
